@@ -14,7 +14,6 @@
 	<TitlePage>
 		<h1>
 			<xi:include parse="text" href="90_Properties/SIF Association Trademark Name.txt"/><br/>
-			<xi:include parse="text" href="90_Properties_DataModel/SIF-Specification-Marketing-DataModel.txt"/>
 		</h1>
         <h3>
             <xi:include parse="text" href="90_Properties_DataModel/SIF-Specification-Title-DataModel.txt"/>

@@ -3812,7 +3812,7 @@
       <Description>
         <p> The date on which the goal becomes active. </p>
       </Description>
-      <Type name="xs:normalizedString"/>
+      <Type name="xs:date"/>
       <cedsId>001165</cedsId>
       <cedsURL>https://ceds.ed.gov/element/001165</cedsURL>
     </Item>
@@ -3822,7 +3822,7 @@
       <Description>
         <p> The date on which the goal expires or has been achieved. </p>
       </Description>
-      <Type name="xs:normalizedString"/>
+      <Type name="xs:date"/>
       <cedsId>001166</cedsId>
       <cedsURL>https://ceds.ed.gov/element/001166</cedsURL>
     </Item>

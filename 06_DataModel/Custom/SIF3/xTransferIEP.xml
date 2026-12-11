@@ -108,6 +108,7 @@
             <birthDate>2011-04-18</birthDate>
             <countryOfBirth>US</countryOfBirth>
             <usCitizenshipStatus>USCitizen</usCitizenshipStatus>
+            <militaryConnectedStudent>ActiveDuty</militaryConnectedStudent>
           </demographics>
           <enrollment>
             <leaRefId>284ca725-5462-47a7-a3f3-a4e7b2ea7a0f</leaRefId>
