@@ -44,6 +44,14 @@
     <Type ref="CommonTypes" name="SchoolYearType"/>
   </Item>
   <Item>
+    <Attribute>CalendarSummaryRefId</Attribute>
+    <Characteristics>O</Characteristics>
+    <Description>
+      <p>The Id (UUID) of the calendar summary for which this attendance information is being reported.</p>
+    </Description>
+    <Type ref="CommonTypes" name="IdRefType"/>
+  </Item>
+  <Item>
     <Element>StartDate</Element>
     <Characteristics>M</Characteristics>
     <Description>
@@ -199,7 +207,7 @@
     <Type ref="CommonTypes" name="SIF_ExtendedElementsType"/>
   </Item>
   <xhtml:Example xmlns="" name="StudentAttendanceSummary - Example 1">
-    <StudentAttendanceSummary RefId="d476ec5c-b1e3-4695-adbd-46e88ff1cdc7" StudentPersonalRefId="155c0aba-5aac-482c-a029-4e208f2f9bfe" SchoolInfoRefId="51c80b31-a13f-4d8b-a9fd-3349ad75567c" SchoolYear="2025">
+    <StudentAttendanceSummary RefId="d476ec5c-b1e3-4695-adbd-46e88ff1cdc7" StudentPersonalRefId="155c0aba-5aac-482c-a029-4e208f2f9bfe" SchoolInfoRefId="51c80b31-a13f-4d8b-a9fd-3349ad75567c" SchoolYear="2025" CalendarSummaryRefId="679BF23A-1688-478B-8710-A6D2FAD760B8">
       <StartDate>2025-08-18</StartDate>
       <StartDay>1</StartDay>
       <EndDate>2026-06-05</EndDate>

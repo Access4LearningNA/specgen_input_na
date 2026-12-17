@@ -1249,7 +1249,6 @@
 <xsl:template match="StudentScoreSet" mode="object">
 <xsl:copy>
     <xsl:apply-templates select="@*" mode="copy" />
-<xsl:apply-templates select="PerformanceLevelIdentifier" mode="copy" />
 <xsl:apply-templates select="Scores" mode="StudentScoreSetScoreListType" />
 <xsl:apply-templates select="SIF_Metadata" mode="SIF_MetadataType" />
 <xsl:apply-templates select="SIF_ExtendedElements" mode="SIF_ExtendedElementsType" />

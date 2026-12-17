@@ -8,7 +8,7 @@
 		<schemaVersion>4.4</schemaVersion>
 		<jsonExamplesXslt>98_Xslt/sif2jsonspecgen.xslt</jsonExamplesXslt>
 		<resolveExtensions>true</resolveExtensions>
-		<isDraft>true</isDraft>
+		<isDraft>false</isDraft>
 		<includeCEDS>false</includeCEDS>
 		<examplesValidatorFile>XSD\Schema_NoIncludes_Lax\SIF_Message.xsd</examplesValidatorFile>
 		<defaultExample>XML</defaultExample>

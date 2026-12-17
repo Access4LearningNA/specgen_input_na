@@ -1012,7 +1012,7 @@
     </xTransferIep>
   </xhtml:Example>
   <xhtml:Example xmlns="" name="xTransferIep - Example 2 - Moving with the Mission">
-    <xTransferIep refId="3E55EC12-8291-4394-B807-69396187AE9D" xmlns="http://www.sifassociation.org/datamodel/na/4.x">
+    <xTransferIep refId="3E55EC12-8291-4394-B807-69396187AE9D">
         <referenceObjects>
             <student refId="95BF6168-8A85-4BA8-880E-551E2A9EB908">
                 <name>
@@ -1023,7 +1023,7 @@
                 <otherIds>
                     <otherId>
                         <type>Federal</type>
-                        <id>MIL-20250410-4782</id>
+                        <id>1234567890</id>
                     </otherId>
                 </otherIds>
                 <demographics>
@@ -1073,14 +1073,14 @@
                             <service>
                                 <type>Speech</type>
                                 <inclusiveSettingIndicator>Yes</inclusiveSettingIndicator>
-                                <startDate>2025-01</startDate>
-                                <endDate>2025-06</endDate>
+                                <startDate>2025-01-01</startDate>
+                                <endDate>2025-06-15</endDate>
                             </service>
                             <service>
                                 <type>Vocational</type>
                                 <inclusiveSettingIndicator>No</inclusiveSettingIndicator>
-                                <startDate>2025-01</startDate>
-                                <endDate>2025-06</endDate>
+                                <startDate>2025-01-01</startDate>
+                                <endDate>2025-06-15</endDate>
                             </service>
                         </servicesList>
                     </annualGoal>

@@ -5,19 +5,35 @@
 
     xmlns="http://sifassociation.org/SpecGen">
 
-  <Group name="Data Model Task Force" sort="false" >
+  <Group name="State Education Agency" sort="false" >
+    <Intro>
+      <p>A set of data objects describing a State Education Agency and the student and program data it reports on, complementing the district and school objects in the Student Information Systems section.</p>
+      <p>They support state and federal reporting, including EDFacts accountability and federal program participation, and track which district a student belongs to across the year.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>The state agency:</b> SEAInfo holds the agency's directory information, SEAAccountability holds its EDFacts accountability elements, such as the graduation rate indicator, and SEAFederalFund lists the federal programs it participates in. These match LEAInfo, LEAAccountability and LEAFederalFund at the district level.</li>
+        <li><b>Student and district:</b> StudentLEARelationship records a student's membership in a single district for one school year, including membership type and entry and exit dates. Enrollment in a specific school is StudentSchoolEnrollment in the Student Information Systems section.</li>
+      </ul>    
+    </Intro>
+    
     <xi:include parse="text" href="US\SEAInfo.xml"/>
     <xi:include parse="text" href="US\StudentLEARelationship.xml"/>
     <xi:include parse="text" href="US\SEAAccountability.xml"/>
     <xi:include parse="text" href="US\SEAFederalFund.xml"/>
   </Group>
 
-  <Group name="xPress Working Group" sort="false">
+  <Group name="xPress" sort="false">
     <Intro>
-      <p>
-        A simpler set of data objects that can be used by itself or in conjunction with the rest of the rich enterprise data model found here.
-        It is particularly useful when needing an API to communicate basics to applications that would otherwise be kept outside the zone.
-      </p>
+      <p>A simpler set of data objects that can be used on their own or alongside the full data model found here.</p>
+      <p>Each one gathers the most commonly needed data about a school, person or class into a single object, which makes them especially useful for APIs that share the basics with applications outside the zone.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Organizations:</b> xLea describes a district or other Local Education Agency, and xSchool describes a school building or campus.</li>
+        <li><b>People:</b> xStudent holds the most commonly used student data with references to the student's contacts, xStaff does the same for teachers and other staff, and xContact holds a contact's name, phone, email and relationships to students.</li>
+        <li><b>Classes:</b> xCourse holds course information such as title, subject and description, and xRoster combines a section's enrolled students and assigned staff into a single view.</li>
+        <li><b>Calendar:</b> xCalendar lists the sessions held at a school during a school year.</li>
+        <li><b>Special education:</b> xIndividualizedEducationPlan carries IEP information for students moving between schools, covering placement, services and state reporting, and xTransferIep packages an IEP with its references and history for the transfer.</li>
+      </ul>
     </Intro>
 
     <xi:include parse="text" href="SIF3\xCalendar.xml"/>
@@ -32,12 +48,17 @@
     <xi:include parse="text" href="SIF3\xTransferIep.xml"/>
   </Group>
 
-  <Group name="Data Warehouse Working Group" sort="false">
+  <Group name="Data Warehouse" sort="false">
     <Intro>
-      <p>
-        The mission of the Data Warehouse Working Group is to lead the definition of the detailed data that schools and parents need to improve student achievement and organizational effectiveness.
-        It will represent to the other SIF Association working groups the interests of the school administrators, guidance counselors, teachers, parents and students who can benefit from the analysis of integrated SIF K-12 data.
-      </p>
+      <p>A set of data objects for reporting summary statistics rather than individual records, such as counts, averages and rates for a school, district or state.</p>
+      <p>Each statistic is defined once, can be broken down by group characteristics like grade level or ethnicity, and is paired with its measured values.</p>
+      <p>This makes them useful for feeding data warehouses, dashboards and state or federal reports, where analysts need totals rather than student-level detail.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>The statistic:</b> AggregateStatisticInfo defines what is being measured and how, including its name, calculation rule, valid dates, exclusion rules and source.</li>
+        <li><b>The group:</b> AggregateCharacteristicInfo defines a characteristic that identifies a subgroup, such as Ethnicity with a value of Hispanic.</li>
+        <li><b>The value:</b> AggregateStatisticFact holds the measured value. Each fact points to one statistic and one or more characteristics, so the same statistic can be reported for many subgroups.</li>
+      </ul>
     </Intro>
 
     <xi:include parse="text" href="US\AggregateStatisticInfo.xml"/>
@@ -45,13 +66,19 @@
     <xi:include parse="text" href="US\AggregateStatisticFact.xml"/>
   </Group>
 
-  <Group name="Food Services Working Group">
+  <Group name="Food Services">
     <Intro>
-      <p>
-        The Food Services Working Group specifies, implements, and promotes a standard set of messages and automated communication mechanisms
-        that allow computer applications for the food service sector of the education industry to effectively exchange information
-        with all SIF applications.
-      </p>
+      <p>A set of data objects for running school food service programs, covering menus, meal prices, sales, meal accounts and reimbursement.</p>
+      <p>They connect point-of-sale and nutrition systems with the rest of the data model.</p>
+      <p>Typical uses include sharing each student's or staff member's meal eligibility and balance, recording purchases and payments, and reporting the daily counts needed for reimbursement claims.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Meal accounts:</b> StudentMeal holds a student's current meal status, such as free or reduced eligibility, remaining credits and cash balance. StaffMeal does the same for staff.</li>
+        <li><b>Menus and items:</b> FoodserviceItem describes a menu item, with FoodserviceItemPortion and FoodserviceItemUnit giving its serving size and unit of measure. FoodserviceMenuPlan is a school's planned menu, and FoodserviceMealPrices sets prices by program, meal status, meal type and grade level.</li>
+        <li><b>Transactions:</b> FoodserviceTransaction is the main record for every transaction, such as a purchase or prepayment. FoodservicePurchaseTransaction adds the details of a purchase, FoodserviceTransactionDetails shows how other transactions, such as refunds or adjustments, are applied, and FoodserviceTransactionPayMethod records how each transaction was paid.</li>
+        <li><b>Daily totals:</b> FoodserviceSales gives a school's daily sales by payment type, FoodserviceItemSales gives sales by item, and FoodserviceMilkSales gives daily milk sales.</li>
+        <li><b>Reimbursement reporting:</b> FoodserviceStudentMealCounts and FoodserviceStaffMealCounts give daily meal counts, FoodserviceStudentEnrollmentCount and FoodserviceStaffEnrollmentCount give enrollment counts for a date, and FoodserviceReimbursementRates holds federal, state, local and other rates.</li>
+      </ul>
     </Intro>
 
     <xi:include parse="text" href="US\StudentMeal.xml"/>
@@ -75,7 +102,19 @@
     <xi:include parse="text" href="US\FoodserviceStudentMealCounts.xml"/>
   </Group>
 
-  <Group name="Student Record Exchange Task Force" sort="false">
+  <Group name="Student Record Exchanges" sort="false">
+    <Intro>
+      <p>A set of data objects for packaging a student's records so they can be sent from one institution to another, for example when a student transfers or requests a transcript.</p>
+      <p>A single record index lists everything available for the student, and demographic, academic and special education records can be requested from it, along with any other documents that need to go with them.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>The index:</b> StudentRecordExchange lists the records available for a student. It points to the records but does not contain them.</li>
+        <li><b>The records:</b> StudentDemographicRecord carries demographic data, StudentAcademicRecord carries enrollment, courses, performance and assessments, and StudentSpecialEducationRecord carries special education program information.</li>
+        <li><b>Other documents:</b> StudentRecordPackage wraps any record or content not defined by SIF that is part of the student's file.</li>
+      </ul>
+      <p>The objects that manage special education day to day, rather than sending it on, are in the Special Programs section.</p>
+    </Intro>
+      
     <xi:include parse="text" href="US\StudentRecordExchange.xml"/>
     <xi:include parse="text" href="US\StudentDemographicRecord.xml"/>
     <xi:include parse="text" href="US\StudentAcademicRecord.xml"/>
@@ -83,9 +122,19 @@
     <xi:include parse="text" href="US\StudentRecordPackage.xml"/>
   </Group>
 
-  <Group name="Grade Book Working Group">
+  <Group name="Grade Book">
     <Intro>
-      <p>The goal of the Grade Book Working Group is an efficient, functional standard that supports the entire SIF structure, allowing for easy, bi-directional transfer of data integral to grading.</p>
+      <p>A set of data objects for moving grading data between classroom tools and the systems of record, such as gradebooks, learning management systems and student information systems.</p>
+      <p>They cover everything from individual assignment scores up to final marking period grades, along with the mark types and formats each school or section uses.</p>
+      <p>They also carry period attendance taken in the classroom and pass it on to the official record once it is accepted.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Assignments and scores:</b> GradingAssignment describes an assignment's points, dates and category, GradingAssignmentScore holds a student's score on it, and GradingCategory groups assignments by type, such as tests.</li>
+        <li><b>Mark setup:</b> MarkInfo defines a kind of mark for a school year, such as a marking period grade. MarkValueInfo sets which formats it accepts (percentage, numeric, letter or narrative), and SectionMarkInfo says which marking periods and mark types apply to a section.</li>
+        <li><b>Results:</b> StudentSectionMarks stores a student's marks in a section for a marking period, and StudentGrade sends a final section grade from an LMS to a gradebook.</li>
+        <li><b>Period attendance:</b> StudentPeriodAttendance is the attendance suggested by the classroom before it is accepted, and OfficialStudentPeriodAttendance is the final, validated record.</li>
+      </ul>
+      <p>Daily attendance and attendance codes are in the Student Information Systems section.</p>
     </Intro>
 
     <xi:include parse="text" href="US\MarkValueInfo.xml"/>
@@ -101,10 +150,20 @@
   </Group>
 
 
-  <Group name="Human Resources &amp; Financials Working Group">
+  <Group name="Human Resources &amp; Financials">
     <Intro>
-      <p>The Human Resources &amp; Financials Working Group defines the SIF specifications for human resources and financial application software, focusing solely on defining specifications for the information required by the other SIF application groups from the human resource and financial applications in order to prevent duplicate input of the same data, or to keep applications in sync with data that is primarily maintained in human resource and financial applications.</p>
-    </Intro>
+      <p>A set of data objects for staff and district finances, covering employees, their positions, contracts and pay, along with accounts, budgets, billing, purchasing and vendors.</p>
+      <p>HR and finance systems are usually where this data is first entered and kept up to date, so these objects let other applications use it without anyone entering it twice.</p>
+      <p>They also give districts a common format for financial summaries and state reporting.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Employees:</b> EmployeePersonal holds basic HR information and EmployeePicture a photo. EmploymentRecord gives employment status, hire date and position, EmployeeAssignment gives job assignments for staff reporting and funding, and EmployeeContract gives contract terms and base salary.</li>
+        <li><b>Pay and time:</b> EmployeeWage holds pay rates, TimeWorked records regular and overtime hours at a location, and W4 holds tax withholding data.</li>
+        <li><b>Accounting structure:</b> FiscalYear and AccountingPeriod define time spans, FinancialAccount and FinancialClass define the ledger, and LocationInfo describes schools and non-school sites. FinancialAccountAccountingPeriodLocationInfo links an account to a period and location.</li>
+        <li><b>Money in and out:</b> Billing charges a student, employee or vendor, and Payment records money received against a bill. Purchasing holds requisitions and purchase orders, VendorInfo holds vendor details, and FinancialTransaction records individual transactions.</li>
+        <li><b>Reporting:</b> FinancialAnnual gives annual totals by account code, FinancialBudget gives budget totals reported to the state, and FinancialIncomeStatement gives income statements by location and period.</li>
+      </ul>
+      <p>Similar staff objects, StaffPersonal and StaffAssignment, are in the Student Information Systems section.</p>    </Intro>
 
     <xi:include parse="text" href="US\Billing.xml"/>
     <xi:include parse="text" href="US\Payment.xml"/>
@@ -130,22 +189,15 @@
     <xi:include parse="text" href="US\FiscalYear.xml"/>
   </Group>
   
-  <Group name="Professional Development Working Group">
+  <Group name="Professional Development">
     <Intro>
-      <p>
-        The Professional Development Working Group assesses the interoperability needs of state and local education
-        agencies with regard to professional development.  This includes:
-      </p>
+      <p>The Professional Development objects support the needs of state and local education agencies for tracking the training and certification of their staff.</p>
+      <p>This includes:</p>
       <ul>
-        <li>Assessment of professional certification requirements related to the "Highly Qualified Teacher Provisions of No Child Left Behind."</li>
-        <li>
-          Training for administrative and teaching staff on new systems and/or educational programs directed to
-          best practices to be implemented in the schools.
-        </li>
-        <li>
-          Developing data objects that can transport professional development course information, assessment of performance in these courses,
-          and the longitudinal data needed to track professional development of staff.
-        </li>
+        <li><b>What is offered:</b> ActivityProvider describes organizations that offer courses and activities, ProfessionalDevelopmentActivities describes the courses and activities that earn credit or hours, and ProfessionalDevelopmentProgram groups related activities, such as a training initiative or grant-funded program.</li>
+        <li><b>Participation:</b> ProfessionalDevelopmentRegistration tracks an employee's status in an activity, including progress, fees paid and any stipend.</li>
+        <li><b>Credit earned:</b> EmployeeCredit records completed courses and the credit earned, and EmployeeRecertification tracks the continuing education credits and hours needed to keep state certifications current.</li>
+        <li><b>Reporting:</b> EmployeeCredential holds HR, certification and teaching assignment data as a snapshot for state reporting.</li>
       </ul>
     </Intro>
 
@@ -158,10 +210,18 @@
     <xi:include parse="text" href="US\ProfessionalDevelopmentRegistration.xml"/>
   </Group>
 
-  <Group name="Special Programs Working Group">
+  <Group name="Special Programs">
     <Intro>
-      <p>The Special Programs Working Group's mission is to focus on support within SIF for effective data exchange regarding special education and other individualized programs.</p>
-    </Intro>
+      <p>A set of data objects for students in special education and other individualized programs, such as English learner services, Section 504 plans and career and technical education.</p>
+      <p>They record whether a student is eligible for and taking part in each program, the services and test accommodations in the student's plan, and yearly summaries for state and federal reporting.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Participation:</b> StudentParticipation covers a student's eligibility for and participation in a program such as special education, ESL or Section 504.</li>
+        <li><b>Services:</b> StudentPlacement is a specific instructional, related or transitional service prescribed in the student's plan.</li>
+        <li><b>Testing:</b> TestAccommodation lists the accommodations in the plan for a particular state test or course test.</li>
+        <li><b>Summaries:</b> StudentSpecialEducationSummary summarizes a student's special education participation and placement at a school for a school year.</li>
+        <li><b>Career and technical education:</b> StudentCareerTechnical holds data for students who meet the state's Perkins participation threshold.</li>
+      </ul>    </Intro>
 
     <xi:include parse="text" href="US\StudentParticipation.xml"/>
     <xi:include parse="text" href="US\StudentPlacement.xml"/>
@@ -170,12 +230,17 @@
     <xi:include parse="text" href="US\StudentCareerTechnical.xml"/>
   </Group>
 
-  <Group name="Assessment Working Group">
+  <Group name="Assessments">
     <Intro>
-      <p>
-        The Assessment Working Group concentrates on ensuring that assessment results can be made available in a timely manner and
-        that the results are transmitted in a meaningful manner.
-      </p>
+      <p>A set of data objects that follow a test from start to finish: what the test is and which standards it measures, how it's built, when and where it's given, who is registered, and what each student answered and scored.</p>
+      <p>Results are tied to subtests and learning standards, so the scores mean something to teachers, schools and state systems, and can be sent as soon as they're ready.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>The test:</b> Assessment holds a test's name, ID and the learning standards it measures, and AssessmentSubTest is a score category or construct, which can also combine other subtests.</li>
+        <li><b>Content:</b> AssessmentForm describes a set of questions for scoring purposes, without the questions themselves, and AssessmentItem is an individual question with its stem, stimuli, response choices and scoring limits. ItemCharacteristics adds statistical and psychometric information such as reliability, and AssessmentPackage wraps content defined in an external standard.</li>
+        <li><b>Giving the test:</b> AssessmentAdministration is a single sitting, with its timing, location and any unusual conditions, and AssessmentRegistration assigns a specific assessment to a specific student.</li>
+        <li><b>Results:</b> StudentResponseSet holds a student's raw, unscored answers, and StudentScoreSet holds the scored results.</li>
+      </ul>
     </Intro>
 
     <xi:include parse="text" href="US\Assessment.xml"/>
@@ -191,9 +256,20 @@
   </Group>
 
 
-  <Group name="Instructional Services Task Force">
+  <Group name="Instructional Services">
     <Intro>
-      <p>The goal of Instructional Services Task Force is to create, design and advocate a set of specifications that feature data objects which will advance interoperability standards of information needed in instruction and educational service delivery in the classroom and instructional settings.</p>
+      <p>A set of data objects for the content of teaching and learning: curriculum, lessons, activities, learning resources and the learning standards they align to.</p>
+      <p>They let curriculum providers, learning platforms and school systems share what is taught and with which materials, give work to students, and track students in multi-tier support plans such as Response to Intervention.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Curriculum and content:</b> CurriculumStructure groups units, lessons, activities, assessments or other containers under a topic or time span. Lesson groups activities and learning resources to teach a concept or skill, and Activity is a single piece of planned work or an educational event. ContentCatalog is a provider's searchable catalog of these materials.</li>
+        <li><b>Learning resources:</b> LearningResource describes materials such as textbooks, web content, software and video, and LearningResourcePackage carries the actual files across the zone.</li>
+        <li><b>Learning standards:</b> LearningStandardDocument is a published set of standards, LearningStandardItem is a single standard statement within it, and LearningStandardAssociation links standards to learning resources.</li>
+        <li><b>Student work:</b> Assignment gives work to a specific student for a specific time. It can bundle learning resources, activities and assessments.</li>
+        <li><b>Intervention:</b> ResponseToIntervention describes a student's multi-tier support plan, including tier, interventions and targets, and RTIResults records the student's baselines, targets and measured outcomes against it.</li>
+        <li><b>People and roles:</b> PersonRoleAssociation links a person to their role-specific record, such as staff or student, with start and end dates.</li>
+      </ul>
+      <p>Assignments that are scored and graded are handled by GradingAssignment in the Grade Book section.</p>
     </Intro>
 
     <xi:include parse="text" href="US\LearningStandardDocument.xml"/>
@@ -211,22 +287,32 @@
 	  <xi:include parse="text" href="US\LearningStandardAssociation.xml"/>
   </Group>
 
-  <Group name="Library Automation Working Group">
+  <Group name="Library Automation">
     <Intro>
-      <p>The Library Automation Working Group provides the library automation entities necessary to effectively exchange relevant data via the framework.</p>
+      <p>A data object for sharing a student's or staff member's standing with the school library.</p>
+      <p>LibraryPatronStatus lets a library system tell other applications, such as the student information system, what each patron has checked out, what is overdue, and what fines or refunds are outstanding.</p>
     </Intro>
 
     <xi:include parse="text" href="US\LibraryPatronStatus.xml"/>
   </Group>
 
-  <Group name="Student Information Systems Working Group">
+  <Group name="Student Information Systems">
     <Intro>
-      <p>
-        The Student Information Systems Working Group provides maximum
-        interoperability between K-12 applications that need to exchange SIS
-        information such as student, teacher, school, and enrollment using SIF by designing SIF data objects that are easy to understand, implement and extend,
-        and by making the communication between applications as efficient as possible by ensuring that only the minimum required amount of data is exchanged in each transaction.
-      </p>
+      <p>The core data objects for describing a school system and the people in it: districts, schools, rooms, calendars, courses and sections, staff, students and their contacts.</p>
+      <p>They also record who is enrolled where, attendance, activities, discipline and federal reporting, and most other sections of the data model refer back to them.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Districts, schools and rooms:</b> LEAInfo describes a district or other Local Education Agency, SchoolInfo describes a school, and RoomInfo describes a room in a school, with RoomType giving the kind of room. Address holds a postal or physical address.</li>
+        <li><b>Calendars and schedules:</b> CalendarSummary describes a school's calendar for a year, CalendarDate describes a single day and how it counts toward attendance, TermInfo defines terms such as semesters, and BellSchedule sets the periods and times for each day.</li>
+        <li><b>Courses and sections:</b> SchoolCourseInfo is the course as the school offers it, and SectionInfo is a specific class of that course, with its schedule, teachers and rooms. SectionCorrelation groups related sections, for example for career tech or team scheduling.</li>
+        <li><b>Staff:</b> StaffPersonal holds a staff member's personal information. StaffAssignment is their job at a school, while StaffSectionAssignment is their assignment to teach a particular section, including teacher-of-record status. StaffEvaluation records evaluations and scores.</li>
+        <li><b>Students:</b> StudentPersonal holds a student's personal information, and StudentPicture holds their photo. StudentSnapshot captures the student's record as of a given date for synchronization, warehouse loads or state reporting.</li>
+        <li><b>Contacts:</b> StudentContactPersonal describes a person, such as a parent or guardian, and StudentContactRelationship links that person to a student and defines the relationship. StudentContact is deprecated as of version 2.5.</li>
+        <li><b>Enrollment and programs:</b> StudentSchoolEnrollment records a student's enrollment at a school for a school year, and StudentSectionEnrollment records enrollment in a specific section. StudentProgramAssociation links a student to a program with entry and exit dates, and StudentMigrant holds migrant education details.</li>
+        <li><b>Attendance:</b> AttendanceCodeInfo defines the attendance codes in use, StudentDailyAttendance records a student's attendance for a day, and StudentAttendanceSummary totals attendance over a date range. Period attendance is in the Grade Book section.</li>
+        <li><b>Activities and discipline:</b> StudentActivityInfo describes a club, team or other activity, and StudentActivityParticipation records a student's part in it. DisciplineIncident records safety and discipline incidents, including offenders and victims.</li>
+        <li><b>Federal reporting:</b> LEAAccountability and SchoolAccountability hold EDFacts accountability data for a district or school, and LEAFederalFund and SchoolFederalFund hold federal funding information.</li>
+      </ul>
     </Intro>
     
     <xi:include parse="text" href="SIF3\address.xml"/>
@@ -267,12 +353,16 @@
     <xi:include parse="text" href="US\StudentMigrant.xml"/>
   </Group>
   
-  <Group name="Transportation and Geographic Information Working Group">
+  <Group name="Transportation and Geographic Information">
     <Intro>
-      <p>
-        The goal of Transportation and Geographic Information Working Group is to provide the wealth of information currently locked in the
-        transportation department to the rest of the school community, including transportation as well as geographic information for students.
-      </p>
+      <p>A set of data objects for student transportation, covering buses and their equipment, routes, stops and schedules, and how each student gets to and from school.</p>
+      <p>They let transportation data reach the rest of the school community, so other applications can see which bus a student rides, where and when it stops, and where a bus is right now.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Buses:</b> BusInfo describes a specific bus, including its vehicle number, seating capacity, contractor and equipment. BusEquipment defines the kinds of equipment a bus may carry, such as a wheelchair lift or car seat. BusPositionInfo is a live telematics report of a bus's location, status, driver, current route or activity, and students on board.</li>
+        <li><b>Routes and stops:</b> BusRouteInfo describes a route as a whole, including its number, type, maximum load, and driving time and distance. BusStopInfo describes a stop and its location. BusRouteDetail is one entry in a route's schedule, giving the time the route reaches a particular stop.</li>
+        <li><b>Students:</b> StudentTransportInfo records a student's transportation arrangements for a direction of travel, such as to or from school, and for particular days of the week.</li>
+      </ul>
     </Intro>
 
     <xi:include parse="text" href="US\BusEquipment.xml"/>
@@ -284,15 +374,12 @@
     <xi:include parse="text" href="US\BusPositionInfo.xml"/>
   </Group>
   
-  <Group name="Infrastructure Working Group">
+  <Group name="Infrastructure">
     <Intro>
-      <p>
-        In addition to SIF messages and strictly infrastructure-related objects like <code>SIF_ZoneStatus</code>, the Infrastructure
-        Working Group occasionally defines data model objects that either do not fall neatly within the purview of currently
-        existing data model working groups (e.g. the Authentication object) or that can be provided by the ZIS and agents
-        alike&#x2014;typically metadata about a zone as opposed to data directly originating from the K-12 instructional and
-        administrative environment (e.g. <code>SIF_LogEntry</code>).
-      </p>
+      <p>Data model objects that serve every part of the data model rather than one area of school operations, such as user identity and login information shared across applications.</p>
+      <p>The Authentication object carries a user's login names, network identity and, where needed, passwords between applications that maintain their own accounts.</p>
+      <p>For new work, provisioning users through an identity provider is generally safer than sharing passwords between applications; see the <a href="IdentityManagement.html">Identity Management</a> section, which also manages users' roles and permissions in each application.</p>
+      <p>Messages and objects that describe the zone itself, such as <code>SIF_ZoneStatus</code> and <code>SIF_LogEntry</code>, are defined in the separate <a href="https://data.a4l.org/sif-infrastructure/">SIF Infrastructure specification</a>.</p>
     </Intro>
 
     <xi:include parse="text" href="US\Authentication.xml"/>
@@ -300,17 +387,23 @@
 
   <Group name="Facilities and Energy Management">
     <Intro>
-      <p>
-        The Facility and Energy Management Project Team is responsible for the planning and designing of data objects for energy usage
-      </p>
+      <p>A data object for reporting how much energy school buildings and facilities use over time.</p>
+      <p>EnergyUsage pairs usage readings, such as electric meter data, with conditions like thermostat settings and outside temperature, so energy management and analysis programs can track consumption and find savings.</p>
     </Intro>
     <xi:include parse="text" href="US\EnergyUsage.xml"/>
   </Group>
   
-  <Group name="Identity Management Project Team">
+  <Group name="Identity Management">
 		<Intro>
-			<p>Local Education Authorities (LEAs) across the globe are dealing with the issues of managing users across a rapidly increasing number of applications. Many of these applications within the educational enterprise interface directly with learners, parents, and teachers. Each new application requires digital identity and profile data for operational purposes. A significant burden is placed on individual users to manage and secure their login credentials across applications. In many instances, users end up having to remember many user names and passwords and deal with profile information that is not consistent or up to date across the various applications that they access.</p>
-			<p>There is a great need to provide a standards-based solution for identity management and role-based security within the education industry. While many standards have been developed to solve this problem, there is no common profile within education that suppliers and end users can adopt. The SIFA has been solving issues of interoperability like this for many years. Educational applications built to support the SIF standard can also benefit from a set of profiles developed by SIFA that are targeted at solving the needs of sharing and using digital identities within an educational enterprise.</p>
+      <p>A set of data objects for managing who can sign in to which applications, and with what roles, across an education organization.</p>
+      <p>Using people and organizations already defined in student and HR systems, they let users be created in an identity provider, given the right permissions in each application, and removed when they leave, so users have fewer logins to manage and their profiles stay consistent everywhere.</p>
+      <p>This includes:</p>
+      <ul>
+        <li><b>Users and organizations:</b> UserOrganizationAssociation links a user, such as a staff member, to an organization, such as a school. This is the starting point for the other objects.</li>
+        <li><b>Applications:</b> IdMApplication describes an application or system whose access is controlled through identity management.</li>
+        <li><b>Authentication (who you are):</b> IdMAuthentication maps a user in an organization to their login at the identity provider. It is mainly used to set up and remove users in the identity provider based on SIS and HR data.</li>
+        <li><b>Authorization (what you can do):</b> IdMAuthorization maps a user in an organization to their roles and permissions in each application, so access can be granted or removed in those applications.</li>
+      </ul>
 		</Intro>
 		
 		<xi:include parse="text" href="US\IdMApplication.xml"/>
@@ -319,11 +412,10 @@
 		<xi:include parse="text" href="US\UserOrganizationAssociation.xml"/>
   </Group>
 
-  <Group name="Privacy Project Team">
+  <Group name="Privacy">
     <Intro>
-      <p>
-        This Project Team will concentrate on end user (District and State) issues relating to student data privacy.
-      </p>
+      <p>A data object for recording the privacy obligations attached to a person's data, such as the consents and permissions that control whether and how it can be shared.</p>
+      <p>PersonPrivacyObligationDocument lets districts and states share these obligations with the applications that hold the person's data, so each application can respect the same consent and data-sharing decisions.</p>
     </Intro>
     <xi:include parse="text" href="Global\PersonPrivacyObligationDocument.xml"/>
   </Group>
